@@ -52,5 +52,33 @@
   cw3.addEventListener("click", function() {
     //TODO
   })
+  cw2.addEventListener("click", function () {
+    // Pobierz wybraną wartość z listy
+    const selectedId = document.getElementById("postSelect").value;
+
+    // Pokaż komunikat o ładowaniu
+    answer.innerHTML = "<p><em>Loading...</em></p>";
+
+    // Pobierz pojedynczy post
+    fetch(`https://jsonplaceholder.typicode.com/posts/${selectedId}`)
+      .then(response => response.json())
+      .then(post => {
+        console.log(post);
+
+        // Tworzymy HTML z danymi posta
+        const html = `
+          <h3>${post.title}</h3>
+          <p>${post.body}</p>
+          <p><strong>ID:</strong> ${post.id}</p>
+        `;
+
+        // Wstawiamy do elementu "answer"
+        answer.innerHTML = html;
+      })
+      .catch(error => {
+        console.error("Błąd:", error);
+        answer.innerHTML = "<p style='color:red;'>Nie udało się pobrać posta.</p>";
+      });
+  });
 
 })();
