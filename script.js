@@ -41,38 +41,27 @@
     }, 1000); 
   });
 
-
-
-
-
-  cw2.addEventListener("click", function() {
-    //TODO
-  })
-
-  cw3.addEventListener("click", function() {
-    //TODO
-  })
   cw2.addEventListener("click", function () {
-    // Pobierz wybraną wartość z listy
+    
     const selectedId = document.getElementById("postSelect").value;
 
-    // Pokaż komunikat o ładowaniu
+    
     answer.innerHTML = "<p><em>Loading...</em></p>";
 
-    // Pobierz pojedynczy post
+    
     fetch(`https://jsonplaceholder.typicode.com/posts/${selectedId}`)
       .then(response => response.json())
       .then(post => {
         console.log(post);
 
-        // Tworzymy HTML z danymi posta
+       
         const html = `
           <h3>${post.title}</h3>
           <p>${post.body}</p>
           <p><strong>ID:</strong> ${post.id}</p>
         `;
 
-        // Wstawiamy do elementu "answer"
+       
         answer.innerHTML = html;
       })
       .catch(error => {
@@ -80,5 +69,41 @@
         answer.innerHTML = "<p style='color:red;'>Nie udało się pobrać posta.</p>";
       });
   });
+  
+  cw3.addEventListener("click", function () {
+    const title = prompt("Podaj tytuł nowego posta:");
+    const body = prompt("Podaj treść nowego posta:");
 
+    if (!title || !body) {
+      answer.innerHTML = "<p style='color:red;'>Musisz wpisać tytuł i treść posta!</p>";
+      return;
+    }
+
+   
+    answer.innerHTML = "<p><em>Processing...</em></p>";
+
+    
+    setTimeout(() => {
+      fetch('https://jsonplaceholder.typicode.com/posts', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json; charset=UTF-8'
+        },
+        body: JSON.stringify({
+          title: title,
+          body: body,
+          userId: 1
+        })
+      })
+        .then(response => response.json())
+        .then(data => {
+          console.log("Odpowiedź serwera:", data);
+          answer.innerHTML = `<p style="color:green;">Dodano nowy post o ID = ${data.id}</p>`;
+        })
+        .catch(error => {
+          console.error("Błąd wysyłania:", error);
+          answer.innerHTML = "<p style='color:red;'>Nie udało się dodać posta.</p>";
+        });
+    }, 1000);
+  });
 })();
